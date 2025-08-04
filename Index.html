@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO and Open Graph Tags -->
+    <title>Next-Gen AI SEO Analyzer</title>
+    <meta name="description" content="Get instant, actionable SEO recommendations powered by AI. Analyze by URL or paste HTML for a complete on-page audit with a premium experience.">
+    <meta name="keywords" content="SEO analyzer, AI SEO, on-page SEO, website audit, luxury web tools">
+    <meta name="author" content="AI SEO Solutions">
+    
+    <meta property="og:title" content="Next-Gen AI SEO Analyzer">
+    <meta property="og:description" content="Elevate your SEO strategy with our AI-powered analyzer. Instant insights, premium design.">
+    <meta property="og:image" content="https://placehold.co/1200x630/000000/FFD700?text=AI+SEO+Analyzer">
+    <meta property="og:url" content="https://your-domain.com">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles for the VIP theme */
+        body {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animated Gradient for Hero */
+        #analyzer-section {
+            background: linear-gradient(270deg, #1a1a1a, #000000, #1a1a1a);
+            background-size: 600% 600%;
+            animation: gradient-bg 16s ease infinite;
+        }
+
+        @keyframes gradient-bg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Particle background */
+        #particle-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Sticky Header Styling */
+        .header-sticky {
+            background-color: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.5s ease-out forwards;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* General Animation for scroll-triggered elements */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Feature Card Styles */
+        .feature-card {
+            background-color: #111;
+            border: 1px solid #333;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #FFD700;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        /* Custom Tab Styles for Analyzer */
+        .tab-btn {
+            color: #9ca3af; /* gray-400 */
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .tab-btn.active {
+            color: #FFD700; /* gold */
+            border-color: #FFD700;
+        }
+
+        /* Custom input styles */
+        .dark-input {
+             background-color: rgba(255, 255, 255, 0.05);
+             border: 1px solid #4a4a4a;
+             color: #fff;
+        }
+        .dark-input::placeholder {
+            color: #888;
+        }
+        .dark-input:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-heading font-bold text-white">AI SEO Analyzer</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#analyzer-section" class="text-gray-300 hover:text-yellow-400 transition duration-300">Analyzer</a>
+                <a href="#features" class="text-gray-300 hover:text-yellow-400 transition duration-300">Features</a>
+                <a href="#analyzer-section" class="bg-yellow-500 text-black font-bold py-2 px-5 rounded-full hover:bg-yellow-400 transition duration-300 transform hover:scale-105">Analyze Now</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90">
+             <a href="#analyzer-section" class="block py-3 px-6 text-white hover:bg-yellow-500 hover:text-black">Analyzer</a>
+             <a href="#features" class="block py-3 px-6 text-white hover:bg-yellow-500 hover:text-black">Features</a>
+        </div>
+    </header>
+
+    <!-- Analyzer Hero Section -->
+    <section id="analyzer-section" class="relative min-h-screen flex items-center justify-center text-center overflow-hidden py-20 pt-32 md:pt-20">
+        <canvas id="particle-bg"></canvas>
+        <div class="relative z-10 p-6 container mx-auto">
+            <h1 class="text-5xl md:text-7xl font-heading font-black text-white leading-tight mb-4 reveal">Next-Gen AI SEO Analyzer</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 reveal" style="transition-delay: 200ms;">Unlock powerful on-page SEO insights instantly. Analyze by URL or raw HTML to receive actionable, AI-powered recommendations.</p>
+            
+            <div class="max-w-3xl mx-auto bg-black/30 backdrop-blur-sm p-6 md:p-8 rounded-2xl shadow-2xl border border-gray-700 reveal" style="transition-delay: 400ms;">
+                <div class="flex border-b border-gray-700 mb-6">
+                    <button id="tab-url-btn" class="tab-btn active flex-1 py-3 px-4 text-base font-semibold focus:outline-none">Analyze by URL</button>
+                    <button id="tab-html-btn" class="tab-btn flex-1 py-3 px-4 text-base font-semibold focus:outline-none">Analyze by HTML</button>
+                </div>
+
+                <div id="tab-url-content">
+                    <label for="url" class="block text-sm font-medium text-gray-300 mb-2 text-left">Website URL to Analyze</label>
+                    <input type="url" id="url" value="https://www.gemini.google.com" class="w-full p-3 rounded-lg dark-input transition">
+                </div>
+
+                <div id="tab-html-content" class="hidden">
+                    <label for="htmlInput" class="block text-sm font-medium text-gray-300 mb-2 text-left">Paste HTML Source Code</label>
+                    <textarea id="htmlInput" rows="6" placeholder="<!DOCTYPE html>..." class="w-full p-3 rounded-lg dark-input font-mono text-xs transition"></textarea>
+                </div>
+                
+                <button id="analyzeBtn" class="mt-8 w-full flex items-center justify-center bg-yellow-500 text-black font-bold px-4 py-3 rounded-lg hover:bg-yellow-400 focus:outline-none transition-all duration-300 disabled:bg-yellow-700 disabled:cursor-not-allowed transform hover:scale-105 active:scale-100">
+                    <span id="btn-text">Analyze with AI</span>
+                    <svg id="btn-loader" class="animate-spin h-5 w-5 text-black hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="relative z-10 bg-[#0a0a0a]">
+        <!-- Results Section -->
+        <section id="results-container" class="py-20 md:py-24"></section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 md:py-32 bg-[#111]">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-4 reveal">Core Features</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-16 reveal">Leveraging cutting-edge technology to give you a competitive edge.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="feature-card p-8 rounded-lg text-left reveal">
+                        <div class="text-yellow-400 mb-4"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <h3 class="text-2xl font-heading font-bold text-white mb-3">Comprehensive On-Page Audit</h3>
+                        <p class="text-gray-400">Analyzes titles, descriptions, headings, keyword density, and more based on proven SEO best practices.</p>
+                    </div>
+                    <div class="feature-card p-8 rounded-lg text-left reveal" style="transition-delay: 200ms;">
+                        <div class="text-yellow-400 mb-4"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg></div>
+                        <h3 class="text-2xl font-heading font-bold text-white mb-3">AI-Powered Suggestions</h3>
+                        <p class="text-gray-400">Go beyond basic checks. Get intelligent, context-aware recommendations for your meta tags from a powerful AI.</p>
+                    </div>
+                    <div class="feature-card p-8 rounded-lg text-left reveal" style="transition-delay: 400ms;">
+                        <div class="text-yellow-400 mb-4"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+                        <h3 class="text-2xl font-heading font-bold text-white mb-3">Instant & Actionable</h3>
+                        <p class="text-gray-400">No waiting. Get a full report in seconds with clear scores and a direct comparison of current vs. potential performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; <span id="year"></span> AI SEO Analyzer. All Rights Reserved. Powered by AI.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- UI Elements ---
+        const header = document.getElementById('main-header');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const yearSpan = document.getElementById('year');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const urlInput = document.getElementById('url');
+        const htmlInput = document.getElementById('htmlInput');
+        const resultsContainer = document.getElementById('results-container');
+        const btnText = document.getElementById('btn-text');
+        const btnLoader = document.getElementById('btn-loader');
+        const tabUrlBtn = document.getElementById('tab-url-btn');
+        const tabHtmlBtn = document.getElementById('tab-html-btn');
+        const tabUrlContent = document.getElementById('tab-url-content');
+        const tabHtmlContent = document.getElementById('tab-html-content');
+
+        let activeTab = 'url';
+        yearSpan.textContent = new Date().getFullYear();
+
+        // --- Event Listeners ---
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        tabUrlBtn.addEventListener('click', () => switchTab('url'));
+        tabHtmlBtn.addEventListener('click', () => switchTab('html'));
+        analyzeBtn.addEventListener('click', handleAnalyze);
+        window.addEventListener('scroll', handleScrollEffects);
+
+        function handleScrollEffects() {
+            // Sticky Header
+            if (window.scrollY > 50) {
+                header.classList.add('header-sticky');
+            } else {
+                header.classList.remove('header-sticky');
+            }
+        }
+
+        // --- Analyzer Tab Switching ---
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const isUrlTab = tabName === 'url';
+            tabUrlBtn.classList.toggle('active', isUrlTab);
+            tabHtmlBtn.classList.toggle('active', !isUrlTab);
+            tabUrlContent.classList.toggle('hidden', !isUrlTab);
+            tabHtmlContent.classList.toggle('hidden', isUrlTab);
+        }
+
+        // --- Main Analysis Handler ---
+        async function handleAnalyze() {
+            setLoading(true);
+            resultsContainer.innerHTML = '';
+            let htmlContent = '';
+            let analysisSource = '';
+
+            try {
+                if (activeTab === 'url') {
+                    const url = urlInput.value.trim();
+                    if (!url) throw new Error("Please provide a valid URL.");
+                    analysisSource = url;
+                    htmlContent = await fetchWebsiteContent(url);
+                } else {
+                    htmlContent = htmlInput.value.trim();
+                    if (!htmlContent) throw new Error("Please paste the HTML source code.");
+                    analysisSource = 'Pasted HTML Content';
+                }
+
+                if (!htmlContent) return;
+
+                const pageData = parseHTML(htmlContent, analysisSource);
+                const analysis = analyzePage(pageData);
+                const suggestions = await generateSeoSuggestions(analysis);
+                const afterScore = calculateAfterScore(analysis, suggestions);
+                const report = { url: analysisSource, analysis, suggestions, afterScore };
+                displayReport(report);
+                
+                // Smoothly scroll to the results after a short delay
+                setTimeout(() => {
+                    document.getElementById('results-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 300);
+
+            } catch (error) {
+                console.error("Analysis failed:", error);
+                displayError(error.message || "An unknown error occurred.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // --- Core Logic Functions ---
+        async function fetchWebsiteContent(url) {
+            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+            try {
+                const response = await fetch(proxyUrl);
+                if (!response.ok) throw new Error(`Failed to fetch URL (Status: ${response.status}). The site may block scrapers.`);
+                return await response.text();
+            } catch (error) {
+                throw new Error("Could not fetch website content. Try the 'Analyze by HTML' tab instead.");
+            }
+        }
+
+        function parseHTML(htmlString, source) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlString, 'text/html');
+            const getElementText = (selector) => doc.querySelector(selector)?.innerText.trim() || '';
+            const getMetaContent = (name) => doc.querySelector(`meta[name="${name}"]`)?.getAttribute('content')?.trim() || '';
+            return {
+                url: source,
+                title: getElementText('title'),
+                description: getMetaContent('description'),
+                h1: getElementText('h1'),
+                bodyText: doc.body?.innerText.replace(/\s\s+/g, ' ').trim() || ''
+            };
+        }
+        
+        function extractKeywords(text, topN = 5) {
+            if (!text) return [];
+            const stopWords = new Set(['a', 'about', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'how', 'i', 'in', 'is', 'it', 'of', 'on', 'or', 'that', 'the', 'this', 'to', 'was', 'what', 'when', 'where', 'who', 'will', 'with', 'your', 'you']);
+            const words = text.toLowerCase().match(/\b(\w{4,})\b/g) || [];
+            const freq = {};
+            words.forEach(word => {
+                if (!stopWords.has(word) && !/^\d+$/.test(word)) {
+                    freq[word] = (freq[word] || 0) + 1;
+                }
+            });
+            return Object.entries(freq).sort(([, a], [, b]) => b - a).slice(0, topN).map(([word]) => word);
+        }
+
+        function analyzePage(pageData) {
+            const keywords = extractKeywords(pageData.bodyText);
+            let score = 0;
+            const issues = [];
+            
+            if (pageData.title) {
+                score += 10;
+                if (pageData.title.length >= 50 && pageData.title.length <= 60) score += 10; else issues.push({ element: 'Title', problem: 'Length is not 50-60 characters.' });
+                if (keywords.length > 0 && keywords.some(kw => pageData.title.toLowerCase().includes(kw))) score += 15; else issues.push({ element: 'Title', problem: 'Lacks main keywords.'});
+            } else issues.push({ element: 'Title', problem: 'Missing <title> tag.' });
+
+            if (pageData.description) {
+                score += 10;
+                if (pageData.description.length >= 120 && pageData.description.length <= 160) score += 10; else issues.push({ element: 'Description', problem: 'Length is not 120-160 characters.' });
+                if (keywords.length > 0 && keywords.some(kw => pageData.description.toLowerCase().includes(kw))) score += 15; else issues.push({ element: 'Description', problem: 'Lacks main keywords.'});
+            } else issues.push({ element: 'Description', problem: 'Missing meta description.' });
+
+            if (pageData.h1) {
+                score += 10;
+                 if (keywords.length > 0 && keywords.some(kw => pageData.h1.toLowerCase().includes(kw))) score += 10; else issues.push({ element: 'H1', problem: 'Lacks main keywords.' });
+            } else issues.push({ element: 'H1', problem: 'Missing <h1> heading.' });
+            
+            if (pageData.bodyText.split(' ').length > 300) score += 10;
+            
+            return { keywords, initialScore: Math.min(100, score), issues, currentValues: { title: pageData.title, description: pageData.description, h1: pageData.h1 }, bodyText: pageData.bodyText };
+        }
+        
+        async function generateSeoSuggestions(analysisData) {
+            const apiKey = "AIzaSyAZLIsNXPLP9JMzVsv_GPaeeFUOjkF-LJw"; // WARNING: EXPOSED API KEY
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const { keywords, issues, currentValues, bodyText } = analysisData;
+            const prompt = `You are an expert SEO analyst. Based on the following data, provide optimized suggestions for the meta title, meta description, and H1 heading in a clean JSON object format. Keywords: ${keywords.join(', ')}. Issues: ${issues.map(i => `${i.element}: ${i.problem}`).join(', ')}. Current Title: ${currentValues.title}. Current Description: ${currentValues.description}. Current H1: ${currentValues.h1}. Page Context: "${bodyText.substring(0, 1000)}...". Respond with JSON only, like: {"title": "Suggested title (50-60 chars).","description": "Suggested description (120-160 chars).","h1": "Suggested H1."}`;
+            const payload = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } };
+            
+            try {
+                const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(`AI suggestion failed: ${errorData.error?.message || 'The AI model could not process the request.'}`);
+                }
+                const result = await response.json();
+                return JSON.parse(result.candidates[0].content.parts[0].text);
+            } catch (error) {
+                console.error('Error fetching AI suggestions:', error);
+                return { title: "Could not generate suggestion.", description: "Could not generate suggestion.", h1: "Could not generate suggestion." };
+            }
+        }
+
+        function calculateAfterScore(analysis, suggestions) {
+            let afterScore = analysis.initialScore;
+            if(suggestions.title && analysis.keywords.length > 0 && suggestions.title.toLowerCase().includes(analysis.keywords[0])) afterScore += Math.min(15, 100 - afterScore);
+            if(suggestions.description && analysis.keywords.length > 0 && suggestions.description.toLowerCase().includes(analysis.keywords[0])) afterScore += Math.min(15, 100 - afterScore);
+            if(suggestions.h1 && analysis.keywords.length > 0 && suggestions.h1.toLowerCase().includes(analysis.keywords[0])) afterScore += Math.min(10, 100 - afterScore);
+            return Math.min(100, Math.round(afterScore * 1.15));
+        }
+
+        // --- UI Display Functions ---
+        function setLoading(isLoading) {
+            analyzeBtn.disabled = isLoading;
+            btnText.classList.toggle('hidden', isLoading);
+            btnLoader.classList.toggle('hidden', !isLoading);
+        }
+
+        function displayError(message) {
+            resultsContainer.innerHTML = `<div class="container mx-auto px-6"><div class="bg-red-900/50 border border-red-600 text-red-200 p-6 rounded-lg text-center reveal visible"><p><strong class="font-bold">Analysis Error:</strong> ${message}</p></div></div>`;
+        }
+
+        function displayReport(report) {
+            const { url, analysis, suggestions, afterScore } = report;
+            const { initialScore, keywords, issues, currentValues } = analysis;
+            const getScoreColor = (score) => score < 50 ? 'bg-red-500' : score < 80 ? 'bg-yellow-500' : 'bg-green-500';
+
+            const scoreHTML = (label, score, colorClass) => `
+                <div class="flex-1">
+                    <div class="flex justify-between items-center mb-1 text-gray-300">
+                        <span class="font-semibold text-sm uppercase tracking-wider">${label}</span>
+                        <span class="font-bold text-white text-lg">${score}</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="h-2.5 rounded-full ${colorClass}" style="width: ${score}%; transition: width 1s ease-out;"></div>
+                    </div>
+                </div>`;
+            
+            const fieldHTML = (title, value, isSuggestion = false) => {
+                const safeValue = value ? value.replace(/</g, "&lt;").replace(/>/g, "&gt;") : '';
+                return `
+                <div>
+                    <label class="font-semibold text-sm ${isSuggestion ? 'text-yellow-400' : 'text-gray-400'}">${title}</label>
+                    <p class="mt-2 text-sm p-4 rounded-lg break-words ${isSuggestion ? 'bg-yellow-900/20 border border-yellow-400/30 text-yellow-100' : 'bg-gray-800 border border-gray-700 text-gray-300'}">
+                        ${safeValue || '<span class="text-gray-500 italic">Not found</span>'}
+                    </p>
+                </div>`;
+            };
+            
+            const issuesHTML = issues.length > 0 
+                ? issues.map(issue => `<li><span class="font-semibold text-yellow-400">${issue.element}:</span> ${issue.problem}</li>`).join('')
+                : `<li><span class="text-green-400 font-semibold">Great job! No major on-page issues found.</span></li>`;
+
+            resultsContainer.innerHTML = `
+            <div class="container mx-auto px-6 reveal visible">
+                <div class="bg-[#111] border border-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                    <div class="p-6 md:p-8 border-b border-gray-800">
+                        <h3 class="font-heading text-2xl md:text-3xl font-bold text-white mb-2">Analysis Report</h3>
+                        <p class="text-gray-400 text-sm break-all">For: <a href="${url}" target="_blank" class="text-yellow-400 hover:underline">${url}</a></p>
+                        <div class="flex flex-col sm:flex-row items-center gap-6 mt-6">
+                            ${scoreHTML('Current Score', initialScore, getScoreColor(initialScore))}
+                            ${scoreHTML('Potential Score', afterScore, getScoreColor(afterScore))}
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                            <div class="space-y-6">
+                                <h4 class="font-heading text-xl font-bold text-white">Current On-Page SEO</h4>
+                                ${fieldHTML('Meta Title', currentValues.title)}
+                                ${fieldHTML('Meta Description', currentValues.description)}
+                                ${fieldHTML('H1 Heading', currentValues.h1)}
+                            </div>
+                            <div class="space-y-6">
+                                <h4 class="font-heading text-xl font-bold text-yellow-400 flex items-center gap-2">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                                    AI-Powered Suggestions
+                                </h4>
+                                ${fieldHTML('Suggested Meta Title', suggestions.title, true)}
+                                ${fieldHTML('Suggested Meta Description', suggestions.description, true)}
+                                ${fieldHTML('Suggested H1 Heading', suggestions.h1, true)}
+                            </div>
+                        </div>
+                        <div class="mt-10 border-t border-gray-800 pt-8">
+                            <h4 class="font-heading text-xl font-bold text-white mb-4">Analysis Summary</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                                <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+                                    <h5 class="font-semibold text-gray-300 mb-3">Top Keywords Identified</h5>
+                                    <div class="flex flex-wrap gap-2">${keywords.length > 0 ? keywords.map(kw => `<span class="bg-gray-700 text-gray-200 rounded-full px-3 py-1 text-xs font-semibold">${kw}</span>`).join('') : '<span class="text-gray-500">None identified.</span>'}</div>
+                                </div>
+                                <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+                                    <h5 class="font-semibold text-gray-300 mb-3">Identified Issues</h5>
+                                    <ul class="list-disc list-inside text-gray-400 space-y-1">${issuesHTML}</ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+        
+        // --- Animation & Effects ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // Particle background
+        const canvas = document.getElementById('particle-bg');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+        const resizeCanvas = () => {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            initParticles();
+        };
+        class Particle {
+            constructor(x, y, dX, dY, s, c) { this.x=x; this.y=y; this.dX=dX; this.dY=dY; this.s=s; this.c=c; }
+            draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.s, 0, Math.PI * 2); ctx.fillStyle = this.c; ctx.fill(); }
+            update() {
+                if (this.x > canvas.width || this.x < 0) this.dX = -this.dX;
+                if (this.y > canvas.height || this.y < 0) this.dY = -this.dY;
+                this.x += this.dX; this.y += this.dY; this.draw();
+            }
+        }
+        function initParticles() {
+            particlesArray = [];
+            let num = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < num; i++) {
+                let s = (Math.random() * 2) + 0.5, x = Math.random()*(innerWidth-s*2)+s*2, y=Math.random()*(innerHeight-s*2)+s*2;
+                let dX = (Math.random()*.4)-.2, dY = (Math.random()*.4)-.2;
+                particlesArray.push(new Particle(x, y, dX, dY, s, 'rgba(255, 215, 0, 0.3)'));
+            }
+        }
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            particlesArray.forEach(p => p.update());
+        }
+        resizeCanvas();
+        animateParticles();
+        window.addEventListener('resize', resizeCanvas);
+    });
+    </script>
+</body>
+</html>
